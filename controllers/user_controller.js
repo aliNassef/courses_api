@@ -28,6 +28,9 @@ const registerUser = asyncWrapper(async (req, res, next) => {
     }
     const hasedPassword = await bcrypt.hash(password, 10);
     const newUser = new User({ firstName, lastName, email, password: hasedPassword, role });
+    if (req.file) {
+        newUser.avatar = '/uploads/' + req.file.filename;
+    }
     const token = await generateJWT({ id: newUser._id, role });
     newUser.token = token;
     await newUser.save();
